@@ -2,14 +2,14 @@ package model.dao;
 
 import db.EmployeeDb;
 import model.entities.Employee;
-
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 public class EmployeeDaoImpl implements EmployeeDao {
 
-    private final EmployeeDb employeeDb ;
+    private final EmployeeDb employeeDb;
 
     public EmployeeDaoImpl(EmployeeDb employeeDb) {
         this.employeeDb = employeeDb;
@@ -24,6 +24,15 @@ public class EmployeeDaoImpl implements EmployeeDao {
     @Override
     public List<Employee> getAll() {
         return employeeDb.getEmployees();
+    }
+
+    @Override
+    public List<Employee> getAllPaginated(int pageNumber, int pageSize) {
+        int skip = (pageNumber - 1) * pageSize;
+        return employeeDb.getEmployees().stream()
+                .skip(skip)
+                .limit(pageSize)
+                .collect(Collectors.toList());
     }
 
     @Override

@@ -3,6 +3,7 @@ package view;
 import dto.EmployeeCreateDto;
 import dto.EmployeeResponse;
 import dto.EmployeeUpdateRequest;
+import dto.PaginatedResponse;
 import org.nocrala.tools.texttablefmt.BorderStyle;
 import org.nocrala.tools.texttablefmt.CellStyle;
 import org.nocrala.tools.texttablefmt.Table;
@@ -60,7 +61,7 @@ public class EmployeeView {
         return new EmployeeCreateDto(fullName, salary, hireDate, birthDate);
     }
 
-    public void displaySingleEmployee(EmployeeResponse  employeeResponse){
+    public void displaySingleEmployee(EmployeeResponse employeeResponse){
         Table table = new Table(2, DEFAULT_BORDER);
 
         CellStyle headerStyle = new CellStyle(CellStyle.HorizontalAlign.center);
@@ -80,7 +81,7 @@ public class EmployeeView {
         table.addCell(employeeResponse.fullName(), valueStyle);
 
         table.addCell(" Salary ", labelStyle);
-        table.addCell("$" + String.format("%,.2f", employeeResponse.salary()), valueStyle); // Formatted salary
+        table.addCell("$" + String.format("%,.2f", employeeResponse.salary()), valueStyle);
 
         table.addCell(" Hire Date ", labelStyle);
         table.addCell(employeeResponse.hireDate().toString(), valueStyle);
@@ -89,7 +90,6 @@ public class EmployeeView {
     }
 
     public void displayAllEmployees(List<EmployeeResponse> employees) {
-        // Using the default border style
         Table table = new Table(4, DEFAULT_BORDER);
 
         CellStyle headerStyle = new CellStyle(CellStyle.HorizontalAlign.center);
@@ -109,6 +109,13 @@ public class EmployeeView {
         }
 
         System.out.println(table.render());
+    }
+
+    public void displayPaginatedEmployees(PaginatedResponse<EmployeeResponse> response) {
+        System.out.println("\n--- Page " + response.pageNumber() + " of " + response.totalPages() +
+                " (Total Employees: " + response.totalElements() + ") ---");
+        displayAllEmployees(response.content());
+        System.out.println("----------------------------------------");
     }
 
     public EmployeeUpdateRequest displayUpdateRequest(){
@@ -138,7 +145,7 @@ public class EmployeeView {
         menuTable.addCell(" Employee Management System ",
                 new CellStyle(CellStyle.HorizontalAlign.center));
         menuTable.addCell("1. Create Employee", menuStyle);
-        menuTable.addCell("2. Get All Employees", menuStyle);
+        menuTable.addCell("2. View Employees (Paginated)", menuStyle);  // updated description
         menuTable.addCell("3. Update Employee", menuStyle);
         menuTable.addCell("4. Delete Employee", menuStyle);
         menuTable.addCell("0. Exit", menuStyle);

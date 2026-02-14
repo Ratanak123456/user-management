@@ -1,4 +1,9 @@
 package dto;
 
-public record PaginationRequest() {
-}
+import lombok.Builder;
+
+@Builder
+public record PaginationRequest(
+        int pageNumber,
+        int pageSize
+) {}
